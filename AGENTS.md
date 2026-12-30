@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Public ad reads go through the Lovable Cloud browser client in `src/lib/listings.ts` query options (loader + `useSuspenseQuery`); signed-in reads and writes use the same client under row-level security. Why: one data path, access enforced in the database.
+- Sign-in is Lovable Auth; never call `supabase.auth`. Why: it returns no user here.
+- Ad photos live in the private `listing-photos` bucket under `<user id>/`, and the ad stores a long-lived signed URL. Why: public buckets are blocked in this workspace.
