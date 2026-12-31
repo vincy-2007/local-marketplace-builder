@@ -38,6 +38,17 @@ export const CITIES = [
   "Pune",
 ];
 
+export const CONDITIONS = [
+  { value: "new", label: "New" },
+  { value: "like_new", label: "Like new" },
+  { value: "good", label: "Good" },
+  { value: "fair", label: "Fair" },
+];
+
+export function conditionLabel(value: string | null): string | null {
+  return CONDITIONS.find((c) => c.value === value)?.label ?? null;
+}
+
 export function categoryLabel(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
 }

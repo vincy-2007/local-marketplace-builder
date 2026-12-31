@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function ListingGrid({ listings, priorityCount = 0 }: { listings: ListingSummary[]; priorityCount?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {listings.map((listing, index) => (
         <ListingCard key={listing.id} listing={listing} priority={index < priorityCount} />
       ))}
@@ -37,10 +37,10 @@ export function ListingCard({ listing, priority = false }: { listing: ListingSum
             </div>
           )}
         </div>
-        <div className="space-y-1 p-3">
-          <p className="text-lg font-extrabold">{formatPrice(listing.price_inr)}</p>
-          <h3 className="line-clamp-2 min-h-10 text-sm font-semibold">{listing.title}</h3>
-          <p className="line-clamp-2 min-h-8 text-xs text-muted-foreground">{listing.description}</p>
+        <div className="space-y-1 p-4">
+          <p className="text-xl font-extrabold">{formatPrice(listing.price_inr)}</p>
+          <h3 className="line-clamp-2 min-h-12 text-base font-semibold">{listing.title}</h3>
+          <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">{listing.description}</p>
           <p className="flex justify-between gap-2 pt-1 text-xs text-muted-foreground">
             <span className="truncate">{listing.city}</span>
             <span className="shrink-0">{formatPosted(listing.created_at)}</span>

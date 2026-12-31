@@ -17,11 +17,10 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { lovable } from "@/integrations/lovable-client";
 import { supabase } from "@/integrations/supabase/client";
-import { CATEGORIES, CITIES } from "@/lib/categories";
-import { adSchema } from "@/lib/post-ad";
+import { CATEGORIES, CITIES, CONDITIONS } from "@/lib/categories";
+import { adSchema, MAX_PHOTOS, photoProblem } from "@/lib/post-ad";
 
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 export const Route = createFileRoute("/post")({
   head: () => ({
@@ -61,6 +60,7 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
   const queryClient = useQueryClient();
   const [category, setCategory] = useState("");
   const [city, setCity] = useState("");
+  const [condition, setCondition] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const post = useMutation({
@@ -73,9 +73,12 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
         description: form.get("description"),
         sellerName: form.get("sellerName"),
         phone: form.get("phone"),
+        condition,
+        brand: form.get("brand"),
+        model: form.get("model"),
+        year: form.get("year"),
       });
-      const photo = form.get("photo");
-      const file = photo instanceof File && photo.size > 0 ? photo : null;
+      const files = form.getAll("photo").filter((f): f is File => f instanceof File && f.size > 0);
       const found: Record<string, string> = {};
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
@@ -83,20 +86,20 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
           found[field] ??= issue.message;
         }
       }
-      if (file && !file.type.startsWith("image/")) found["photo"] = "Choose an image file";
-      if (file && file.size > MAX_PHOTO_BYTES) found["photo"] = "Choose a photo smaller than 5 MB";
+      const problem = photoProblem(files);
+      if (problem) found["photo"] = problem;
       setErrors(found);
       if (!parsed.success || Object.keys(found).length > 0) throw new Error("Please fix the highlighted fields");
 
-      let imageUrl: string | null = null;
-      if (file) {
+      const imageUrls: string[] = [];
+      for (const file of files) {
         const extension = file.name.includes(".") ? file.name.split(".").pop() : "jpg";
         const path = `${userId}/${crypto.randomUUID()}.${extension}`;
         const upload = await supabase.storage.from("listing-photos").upload(path, file, { contentType: file.type });
         if (upload.error) throw new Error("The photo could not be uploaded. Please try again.");
         const signed = await supabase.storage.from("listing-photos").createSignedUrl(path, TEN_YEARS);
         if (signed.error) throw new Error("The photo could not be saved. Please try again.");
-        imageUrl = signed.data.signedUrl;
+        imageUrls.push(signed.data.signedUrl);
       }
 
       const { data, error } = await supabase
@@ -110,7 +113,12 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
           description: parsed.data.description,
           seller_name: parsed.data.sellerName,
           phone: parsed.data.phone || null,
-          image_url: imageUrl,
+          image_url: imageUrls[0] ?? null,
+          image_urls: imageUrls,
+          condition: parsed.data.condition || null,
+          brand: parsed.data.brand || null,
+          model: parsed.data.model || null,
+          year: parsed.data.year ? Number(parsed.data.year) : null,
         })
         .select("id")
         .single();
@@ -187,6 +195,40 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
         {fieldError("price")}
       </div>
 
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="condition">Condition (optional)</Label>
+          <Select value={condition} onValueChange={setCondition}>
+            <SelectTrigger id="condition" className="w-full">
+              <SelectValue placeholder="Choose a condition" />
+            </SelectTrigger>
+            <SelectContent>
+              {CONDITIONS.map((c) => (
+                <SelectItem key={c.value} value={c.value}>
+                  {c.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {fieldError("condition")}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="year">Year (optional)</Label>
+          <Input id="year" name="year" inputMode="numeric" placeholder="e.g. 2021" />
+          {fieldError("year")}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="brand">Brand (optional)</Label>
+          <Input id="brand" name="brand" placeholder="e.g. Maruti Suzuki" />
+          {fieldError("brand")}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="model">Model (optional)</Label>
+          <Input id="model" name="model" placeholder="e.g. Swift VXI" />
+          {fieldError("model")}
+        </div>
+      </div>
+
       <div className="space-y-2">
         <Label htmlFor="description">Description</Label>
         <Textarea id="description" name="description" rows={5} placeholder="Condition, age, reason for selling…" />
@@ -194,9 +236,11 @@ function PostForm({ userId, defaultName }: { userId: string; defaultName: string
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="photo">Photo</Label>
-        <Input id="photo" name="photo" type="file" accept="image/*" />
-        <p className="text-xs text-muted-foreground">One photo, up to 5 MB.</p>
+        <Label htmlFor="photo">Photos</Label>
+        <Input id="photo" name="photo" type="file" accept="image/*" multiple />
+        <p className="text-xs text-muted-foreground">
+          Up to {MAX_PHOTOS} photos, 5 MB each. Show the front, back and sides. The first photo is the cover.
+        </p>
         {fieldError("photo")}
       </div>
 

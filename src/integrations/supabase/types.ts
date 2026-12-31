@@ -43,44 +43,59 @@ export type Database = {
       }
       listings: {
         Row: {
+          brand: string | null
           category: string
           city: string
+          condition: string | null
           created_at: string
           description: string
           id: string
           image_url: string | null
+          image_urls: string[]
+          model: string | null
           phone: string | null
           price_inr: number
           seller_name: string
           title: string
           user_id: string
+          year: number | null
         }
         ComputedFields: never
         Insert: {
+          brand?: string | null
           category: string
           city: string
+          condition?: string | null
           created_at?: string
           description?: string
           id?: string
           image_url?: string | null
+          image_urls?: string[]
+          model?: string | null
           phone?: string | null
           price_inr: number
           seller_name?: string
           title: string
           user_id: string
+          year?: number | null
         }
         Update: {
+          brand?: string | null
           category?: string
           city?: string
+          condition?: string | null
           created_at?: string
           description?: string
           id?: string
           image_url?: string | null
+          image_urls?: string[]
+          model?: string | null
           phone?: string | null
           price_inr?: number
           seller_name?: string
           title?: string
           user_id?: string
+          year?: number | null
         }
         Relationships: []
       }

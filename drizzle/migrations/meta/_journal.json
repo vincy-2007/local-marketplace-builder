@@ -8,6 +8,13 @@
       "when": 1798610814059,
       "tag": "0000_create_listings_and_favorites",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798695998990,
+      "tag": "0001_add_listing_photos_and_details",
+      "breakpoints": true
     }
   ]
 }
