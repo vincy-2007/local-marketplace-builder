@@ -31,7 +31,7 @@ function WishlistPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("favorites")
-        .select("created_at, listings(id,user_id,title,price_inr,category,city,image_url,created_at)")
+        .select("created_at, listings(id,user_id,title,description,price_inr,category,city,image_url,created_at)")
         .order("created_at", { ascending: false });
       if (error) throw new Error("Could not load your wishlist");
       return data.flatMap((row) => (row.listings ? [row.listings] : []));

@@ -54,7 +54,7 @@ function ItemPage() {
       <div className="space-y-6">
         <div className="flex aspect-4/3 items-center justify-center overflow-hidden rounded-2xl bg-muted">
           {listing.image_url ? (
-            <img src={listing.image_url} alt={listing.title} fetchPriority="high" className="size-full object-cover" />
+            <img src={listing.image_url} alt={listing.title} fetchPriority="high" className="size-full object-contain" />
           ) : (
             <ImageOff className="size-12 text-muted-foreground" />
           )}

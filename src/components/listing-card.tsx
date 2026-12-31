@@ -29,7 +29,7 @@ export function ListingCard({ listing, priority = false }: { listing: ListingSum
               src={listing.image_url}
               alt={listing.title}
               loading={priority ? "eager" : "lazy"}
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="size-full object-contain transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -39,7 +39,8 @@ export function ListingCard({ listing, priority = false }: { listing: ListingSum
         </div>
         <div className="space-y-1 p-3">
           <p className="text-lg font-extrabold">{formatPrice(listing.price_inr)}</p>
-          <h3 className="line-clamp-2 min-h-10 text-sm text-foreground/80">{listing.title}</h3>
+          <h3 className="line-clamp-2 min-h-10 text-sm font-semibold">{listing.title}</h3>
+          <p className="line-clamp-2 min-h-8 text-xs text-muted-foreground">{listing.description}</p>
           <p className="flex justify-between gap-2 pt-1 text-xs text-muted-foreground">
             <span className="truncate">{listing.city}</span>
             <span className="shrink-0">{formatPosted(listing.created_at)}</span>

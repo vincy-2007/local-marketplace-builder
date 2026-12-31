@@ -2,12 +2,13 @@ import { queryOptions } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
 
-const SUMMARY = "id,user_id,title,price_inr,category,city,image_url,created_at";
+const SUMMARY = "id,user_id,title,description,price_inr,category,city,image_url,created_at";
 
 export type ListingSummary = {
   id: string;
   user_id: string;
   title: string;
+  description: string;
   price_inr: number;
   category: string;
   city: string;
