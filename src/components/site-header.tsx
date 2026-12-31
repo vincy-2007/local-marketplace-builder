@@ -4,6 +4,7 @@ import { Heart, LayoutGrid, MapPin, Plus, Search, User } from "lucide-react";
 import type { FormEvent } from "react";
 
 import { AuthButtons } from "@/components/auth-buttons";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -61,6 +62,10 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
         <Logo />
 
+        <div className="ml-auto sm:hidden">
+          <ThemeToggle />
+        </div>
+
         <div className="order-3 w-full sm:order-none sm:w-52">
           <Select value={search.city ?? ALL} onValueChange={onCity}>
             <SelectTrigger className="h-11 w-full rounded-full" aria-label="Location">
@@ -102,7 +107,7 @@ export function SiteHeader() {
           </button>
         </form>
 
-        <div className="ml-auto flex items-center gap-1 sm:ml-0 sm:gap-2">
+        <div className="flex w-full items-center justify-end gap-1 sm:w-auto sm:gap-2">
           <Link
             to="/wishlist"
             className="flex flex-col items-center rounded-md px-2 py-1 text-xs font-medium hover:bg-accent"
@@ -110,6 +115,10 @@ export function SiteHeader() {
             <Heart className="size-5 text-primary" />
             Wishlist
           </Link>
+
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
 
           {user ? (
             <Popover>

@@ -41,14 +41,14 @@ function Index() {
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      <section className="relative mt-4 overflow-hidden rounded-2xl bg-linear-to-br from-primary-deep to-primary px-6 py-12 text-center text-primary-foreground sm:py-16">
+      <section className="relative mt-4 overflow-hidden rounded-2xl bg-linear-to-br from-primary-deep to-banner-end px-6 py-12 text-center text-primary-deep-foreground sm:py-16">
         <div className="pointer-events-none absolute -left-10 -top-10 size-48 rounded-full border-2 border-highlight/50" />
         <div className="pointer-events-none absolute -left-4 -top-4 size-48 rounded-full border-2 border-highlight/30" />
         <div className="pointer-events-none absolute -bottom-16 -right-8 size-64 rounded-full border-2 border-highlight/40" />
         <h1 className="relative mx-auto max-w-2xl text-3xl font-extrabold italic tracking-tight sm:text-5xl">
           GOT SOMETHING TO SELL?
         </h1>
-        <p className="relative mx-auto mt-3 max-w-xl text-primary-foreground/85">
+        <p className="relative mx-auto mt-3 max-w-xl text-primary-deep-foreground/85">
           Post your ad in a minute and reach buyers in your city. It's free.
         </p>
         <Link
@@ -69,7 +69,7 @@ function Index() {
                 search={{ category: category.slug }}
                 className="group flex flex-col items-center gap-2 text-center"
               >
-                <span className="flex aspect-square w-full max-w-36 items-center justify-center overflow-hidden rounded-2xl bg-muted transition-shadow group-hover:shadow-md">
+                <span className="flex aspect-square w-full max-w-36 items-center justify-center overflow-hidden rounded-2xl bg-tile transition-shadow group-hover:shadow-md">
                   <img
                     src={category.image}
                     alt=""
