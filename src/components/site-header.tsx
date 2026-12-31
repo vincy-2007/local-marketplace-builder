@@ -163,7 +163,7 @@ export function SiteHeader() {
 
           <Link
             to="/post"
-            className="flex h-11 items-center gap-1 rounded-full border-4 border-highlight bg-card px-4 text-sm font-bold text-primary shadow-sm transition-transform hover:-translate-y-0.5"
+            className="flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-4 border-highlight bg-card px-4 text-sm font-bold text-primary shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <Plus className="size-4" strokeWidth={3} />
             Post Ad
